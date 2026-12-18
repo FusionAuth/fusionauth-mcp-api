@@ -114,6 +114,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request: CallToolRequest)
     console.error(\`Error: Unknown tool requested: \${toolName}\`);
     return { content: [{ type: "text", text: \`Error: Unknown tool requested: \${toolName}\` }] };
   }
+  if (!selectedTool(toolDefinition)) {
+    console.error(\`Error: Tool not available: \${toolName}\`);
+    return { content: [{ type: "text", text: \`Error: Tool not available: \${toolName}\` }] };
+  }
   return await executeApiTool(toolName, toolDefinition, toolArgs ?? {}, securitySchemes);
 });
 `;
