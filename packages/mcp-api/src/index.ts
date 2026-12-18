@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MCP Server generated from OpenAPI spec for fusionauth-api v1.0.2
- * Generated on: 2026-12-18T21:37:41.418Z
+ * Generated on: 2026-12-18T22:37:07.988Z
  */
 
 // Load environment variables from .env file
@@ -3759,11 +3759,11 @@ server.setRequestHandler(CallToolRequestSchema, async (request: CallToolRequest)
   const toolDefinition = toolDefinitionMap.get(toolName);
   if (!toolDefinition) {
     console.error(`Error: Unknown tool requested: ${toolName}`);
-    return { content: [{ type: "text", text: `Error: Unknown tool requested: ${toolName}` }] };
+    return { content: [{ type: "text", text: `Error: Unknown tool requested: ${toolName}` }], isError: true };
   }
   if (!selectedTool(toolDefinition)) {
     console.error(`Error: Tool not available: ${toolName}`);
-    return { content: [{ type: "text", text: `Error: Tool not available: ${toolName}` }] };
+    return { content: [{ type: "text", text: `Error: Tool not available: ${toolName}` }], isError: true };
   }
   return await executeApiTool(toolName, toolDefinition, toolArgs ?? {}, securitySchemes);
 });
